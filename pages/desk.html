@@ -5,16 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Desk</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=DM+Sans:opsz,wght@9..40,500&family=Cormorant+Garamond:wght@600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=DM+Sans:opsz,wght@9..40,400;9..40,500&family=Cormorant+Garamond:wght@600&family=Instrument+Serif&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/css/pagestyles/deskstyle.css">
 <link rel="stylesheet" href="../assets/css/menusheet.css">
 </head>
 <body>
-<nav class="site-menu floating" aria-label="Site">
+<header>
+  <nav class="site-menu" aria-label="Site">
     <a href="../index.html">Home</a>
     <a href="desk.html" aria-current="page">Desk</a>
     <a href="bookshelf.html">Bookshelf</a>
   </nav>
+  <h1>Welcome to my desk</h1>
+  <p>Drag anything around, write in the notebook, or draw a tarot card.</p>
+</header>
 <main id="desk">
   
   <section class="obj nb" id="nb" aria-label="Notebook">
@@ -57,13 +61,17 @@
 
 <script>
 /* ---------- dragging ---------- */
+/* positions are measured from the desk area (below the header), not the whole window */
+const deskBox = () => document.getElementById('desk').getBoundingClientRect();
 let z = 10;
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 function makeDraggable(el){
   el.addEventListener('pointerdown', e => {
     if (e.button !== 0 || e.target.closest('textarea,input,button,.corner,#list')) return;
-    const r = el.getBoundingClientRect();
+    const r = el.getBoundingClientRect(), d0 = deskBox();
     const ox = e.clientX - r.left, oy = e.clientY - r.top, sx = e.clientX, sy = e.clientY;
+    /* gap between the object's layout box and what you see (it may be scaled or tilted) */
+    const gx = el.offsetLeft - (r.left - d0.left), gy = el.offsetTop - (r.top - d0.top);
     let moved = false;
     el.style.zIndex = ++z;
     el.setPointerCapture(e.pointerId);
@@ -72,9 +80,9 @@ function makeDraggable(el){
       if (!moved){ // switch from right/bottom anchoring to left/top
         el.style.right = el.style.bottom = 'auto'; moved = true; el.classList.add('dragging');
       }
-      const w = el.offsetWidth, h = el.offsetHeight;
-      el.style.left = Math.min(Math.max(ev.clientX - ox, 0), innerWidth - w) + 'px';
-      el.style.top = Math.min(Math.max(ev.clientY - oy, 0), innerHeight - h) + 'px';
+      const d = deskBox();
+      el.style.left = Math.min(Math.max(ev.clientX - d.left - ox, 0), d.width - r.width) + gx + 'px';
+      el.style.top = Math.min(Math.max(ev.clientY - d.top - oy, 0), d.height - r.height) + gy + 'px';
     };
     const up = () => {
       el.removeEventListener('pointermove', move);
@@ -145,9 +153,9 @@ $('dl').onclick = () => {
 nb.addEventListener('tap', () => {
   if (nb.classList.contains('is-open')) return;
   nb.classList.add('is-open');
-  const r = nb.getBoundingClientRect();
-  nb.style.left = Math.max(0, Math.min(r.left, innerWidth - nb.offsetWidth)) + 'px';
-  nb.style.top = Math.max(0, Math.min(r.top, innerHeight - nb.offsetHeight)) + 'px';
+  const r = nb.getBoundingClientRect(), d = deskBox();
+  nb.style.left = Math.max(0, Math.min(r.left - d.left, d.width - nb.offsetWidth)) + 'px';
+  nb.style.top = Math.max(0, Math.min(r.top - d.top, d.height - nb.offsetHeight)) + 'px';
   nb.style.setProperty('--r', '0deg');
 });
 $('close').onclick = () => { nb.classList.remove('is-open'); nb.style.setProperty('--r', '-3deg'); };
@@ -181,7 +189,8 @@ $('draw').onclick = () => {
   if (!deck.length){ updateCount('The deck is empty. Gather the cards to start again.'); return; }
   const idx = deck.pop();
   drawn.push(idx);
-  const dr = $('deck').getBoundingClientRect(), n = drawn.length - 1, d = cards[idx];
+  const D = deskBox(), R = $('deck').getBoundingClientRect(), n = drawn.length - 1, d = cards[idx];
+  const dr = {left:R.left - D.left, right:R.right - D.left, top:R.top - D.top};
   const c = document.createElement('div');
   c.className = 'obj card';
   c.style.setProperty('--r', (Math.random() * 10 - 5) + 'deg');
@@ -193,8 +202,8 @@ $('draw').onclick = () => {
     if (c.classList.contains('up')) updateCount(d.name);
   });
   let x = dr.right + 20 + (n % 5) * 40;
-  if (x > innerWidth - 130) x = Math.max(10, dr.left - 130 - (n % 5) * 40);
-  const y = Math.min(dr.top + (n % 3) * 16, innerHeight - 200);
+  if (x > D.width - 130) x = Math.max(10, dr.left - 130 - (n % 5) * 40);
+  const y = Math.min(dr.top + (n % 3) * 16, D.height - 200);
   requestAnimationFrame(() => {
     c.classList.add('landing');
     c.style.left = x + 'px'; c.style.top = y + 'px';

@@ -1,15 +1,10 @@
 /* site menu: shared by every page (Home, Desk, Bookshelf) */
 .site-menu{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;margin:0 0 12px;padding:0;border:0;overflow:visible}
-.site-menu a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid #fff3e655;border-radius:999px;background:#ffffff12;color:#fff3e6;font:500 15px/1 "DM Sans",system-ui,sans-serif;text-decoration:none;transition:background .2s,border-color .2s}
-.site-menu a:hover{background:#ff6a1a;border-color:#ff6a1a;color:#fff}
+.site-menu a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid #fff3e655;border-radius:0;background:#ffffff12;color:#fff3e6;font:500 15px/1 "DM Sans",system-ui,sans-serif;text-decoration:none;transition:background .2s,border-color .2s}
+.site-menu a:hover{background:#a31aff;border-color:#ff6a1a;color:#fff}
 .site-menu a[aria-current=page]{background:#fff3e6;border-color:#fff3e6;color:#2a1408}
 .site-menu a:focus-visible{outline:3px solid #ff6a1a;outline-offset:3px}
 
-/* inside a page header: its own row, above the title */
-header .site-menu{flex-basis:100%;order:-1}
-
-/* floating over a full-screen page (the desk) */
-.site-menu.floating{position:fixed;top:12px;right:16px;z-index:100000;margin:0}
-.site-menu.floating a{background:#1e140ed9;border-color:#fff3e640;box-shadow:0 4px 12px #0006}
-.site-menu.floating a[aria-current=page]{background:#fff3e6;color:#2a1408}
-.site-menu.floating a:hover{background:#ff6a1a;border-color:#ff6a1a;color:#fff}
+/* inside a page header: title and menu on one line, description on the line below */
+body>header .site-menu{order:1;margin:0 0 0 auto}
+body>header p{order:2;flex-basis:100%;max-width:none}
