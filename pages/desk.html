@@ -6,13 +6,13 @@
 <title>The Desk</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Cormorant+Garamond:wght@600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../assets/css/pagestyles/deskstyle.css">
+<link rel="stylesheet" href="../assets/css/pagestyles/deskstyle.css">
 </head>
 <body>
 <main id="desk">
   
   <section class="obj nb" id="nb" aria-label="Notebook">
-    <div class="cover"><img src="../../assets/images/objects/notebook-closed.webp" alt="Closed notebook. Click to open."></div>
+    <div class="cover"><img src="../assets/images/objects/notebook-closed.webp" alt="Closed notebook. Click to open."></div>
     <div class="open">
       <header class="bar"><span>Notebook</span><button id="close" type="button">Close</button></header>
       <div class="spread">
@@ -40,10 +40,10 @@
     <p id="status" aria-live="polite"></p>
   </section>
 
-  <div class="obj prop" id="pen"><img src="../../assets/images/objects/pen.webp" alt="Pen"></div>
-  <div class="obj prop" id="lighter"><img src="../../assets/images/objects/lighter.webp" alt="Lighter"></div>
-  <div class="obj prop" id="keyring"><img src="../../assets/images/objects/keyring.webp" alt="Keys"></div>
-  <div class="obj prop" id="keycat"><img src="../../assets/images/objects/key-cat.webp" alt="Cat key"></div>
+  <div class="obj prop" id="pen"><img src="../assets/images/objects/pen.webp" alt="Pen"></div>
+  <div class="obj prop" id="lighter"><img src="../assets/images/objects/lighter.webp" alt="Lighter"></div>
+  <div class="obj prop" id="keyring"><img src="../assets/images/objects/keyring.webp" alt="Keys"></div>
+  <div class="obj prop" id="keycat"><img src="../assets/images/objects/key-cat.webp" alt="Cat key"></div>
   <div class="obj sticky" id="sticky"><textarea aria-label="Sticky note" placeholder="Note to self"></textarea></div>
 
   <p class="hint">Drag anything. Click the notebook to open it, and click a page corner to turn the page.</p>
@@ -148,7 +148,7 @@ $('close').onclick = () => { nb.classList.remove('is-open'); nb.style.setPropert
 render();
 
 /* ---------- tarot ---------- */
-const cards = [["The Chariot","the-chariot"],["Death","death"],["The Devil","the-devil"],["The Emperor","the-emperor"],["The Empress","the-empress"],["The Fool","the-fool"],["Wheel of Fortune","wheel-of-fortune"],["Justice","justice"],["Judgement","judgement"],["The Hanged Man","the-hanged-man"],["The Hermit","the-hermit"],["The Hierophant","the-hierophant"],["The Lovers","the-lovers"],["The Magician","the-magician"],["The Moon","the-moon"],["The High Priestess","the-high-priestess"],["The Star","the-star"],["Strength","strength"],["The Sun","the-sun"],["Temperance","temperance"],["The Tower","the-tower"],["The World","the-world"],["Ace of Cups","ace-of-cups"],["Two of Cups","two-of-cups"],["Three of Cups","three-of-cups"],["Four of Cups","four-of-cups"],["Five of Cups","five-of-cups"],["Six of Cups","six-of-cups"],["Seven of Cups","seven-of-cups"],["Eight of Cups","eight-of-cups"],["Nine of Cups","nine-of-cups"],["Ten of Cups","ten-of-cups"],["King of Cups","king-of-cups"],["Knight of Cups","knight-of-cups"],["Page of Cups","page-of-cups"],["Queen of Cups","queen-of-cups"],["Ace of Pentacles","ace-of-pentacles"],["Two of Pentacles","two-of-pentacles"],["Three of Pentacles","three-of-pentacles"],["Four of Pentacles","four-of-pentacles"],["Five of Pentacles","five-of-pentacles"],["Six of Pentacles","six-of-pentacles"],["Seven of Pentacles","seven-of-pentacles"],["Eight of Pentacles","eight-of-pentacles"],["Nine of Pentacles","nine-of-pentacles"],["Ten of Pentacles","ten-of-pentacles"],["King of Pentacles","king-of-pentacles"],["Knight of Pentacles","knight-of-pentacles"],["Page of Pentacles","page-of-pentacles"],["Queen of Pentacles","queen-of-pentacles"],["Ace of Swords","ace-of-swords"],["Two of Swords","two-of-swords"],["Three of Swords","three-of-swords"],["Four of Swords","four-of-swords"],["Five of Swords","five-of-swords"],["Six of Swords","six-of-swords"],["Seven of Swords","seven-of-swords"],["Eight of Swords","eight-of-swords"],["Nine of Swords","nine-of-swords"],["Ten of Swords","ten-of-swords"],["King of Swords","king-of-swords"],["Knight of Swords","knight-of-swords"],["Page of Swords","page-of-swords"],["Queen of Swords","queen-of-swords"],["Ace of Wands","ace-of-wands"],["Two of Wands","two-of-wands"],["Three of Wands","three-of-wands"],["Four of Wands","four-of-wands"],["Five of Wands","five-of-wands"],["Six of Wands","six-of-wands"],["Seven of Wands","seven-of-wands"],["Eight of Wands","eight-of-wands"],["Nine of Wands","nine-of-wands"],["Ten of Wands","ten-of-wands"],["King of Wands","king-of-wands"],["Knight of Wands","knight-of-wands"],["Page of Wands","page-of-wands"],["Queen of Wands","queen-of-wands"]].map(([name, f]) => ({name, src:`../../assets/images/cards/${f}.webp`}));
+const cards = [["The Chariot","the-chariot"],["Death","death"],["The Devil","the-devil"],["The Emperor","the-emperor"],["The Empress","the-empress"],["The Fool","the-fool"],["Wheel of Fortune","wheel-of-fortune"],["Justice","justice"],["Judgement","judgement"],["The Hanged Man","the-hanged-man"],["The Hermit","the-hermit"],["The Hierophant","the-hierophant"],["The Lovers","the-lovers"],["The Magician","the-magician"],["The Moon","the-moon"],["The High Priestess","the-high-priestess"],["The Star","the-star"],["Strength","strength"],["The Sun","the-sun"],["Temperance","temperance"],["The Tower","the-tower"],["The World","the-world"],["Ace of Cups","ace-of-cups"],["Two of Cups","two-of-cups"],["Three of Cups","three-of-cups"],["Four of Cups","four-of-cups"],["Five of Cups","five-of-cups"],["Six of Cups","six-of-cups"],["Seven of Cups","seven-of-cups"],["Eight of Cups","eight-of-cups"],["Nine of Cups","nine-of-cups"],["Ten of Cups","ten-of-cups"],["King of Cups","king-of-cups"],["Knight of Cups","knight-of-cups"],["Page of Cups","page-of-cups"],["Queen of Cups","queen-of-cups"],["Ace of Pentacles","ace-of-pentacles"],["Two of Pentacles","two-of-pentacles"],["Three of Pentacles","three-of-pentacles"],["Four of Pentacles","four-of-pentacles"],["Five of Pentacles","five-of-pentacles"],["Six of Pentacles","six-of-pentacles"],["Seven of Pentacles","seven-of-pentacles"],["Eight of Pentacles","eight-of-pentacles"],["Nine of Pentacles","nine-of-pentacles"],["Ten of Pentacles","ten-of-pentacles"],["King of Pentacles","king-of-pentacles"],["Knight of Pentacles","knight-of-pentacles"],["Page of Pentacles","page-of-pentacles"],["Queen of Pentacles","queen-of-pentacles"],["Ace of Swords","ace-of-swords"],["Two of Swords","two-of-swords"],["Three of Swords","three-of-swords"],["Four of Swords","four-of-swords"],["Five of Swords","five-of-swords"],["Six of Swords","six-of-swords"],["Seven of Swords","seven-of-swords"],["Eight of Swords","eight-of-swords"],["Nine of Swords","nine-of-swords"],["Ten of Swords","ten-of-swords"],["King of Swords","king-of-swords"],["Knight of Swords","knight-of-swords"],["Page of Swords","page-of-swords"],["Queen of Swords","queen-of-swords"],["Ace of Wands","ace-of-wands"],["Two of Wands","two-of-wands"],["Three of Wands","three-of-wands"],["Four of Wands","four-of-wands"],["Five of Wands","five-of-wands"],["Six of Wands","six-of-wands"],["Seven of Wands","seven-of-wands"],["Eight of Wands","eight-of-wands"],["Nine of Wands","nine-of-wands"],["Ten of Wands","ten-of-wands"],["King of Wands","king-of-wands"],["Knight of Wands","knight-of-wands"],["Page of Wands","page-of-wands"],["Queen of Wands","queen-of-wands"]].map(([name, f]) => ({name, src:`../assets/images/cards/${f}.webp`}));
 
 let deck = [], drawn = [];
 const stack = $('stack'), status = $('status');
@@ -179,7 +179,7 @@ $('draw').onclick = () => {
   const c = document.createElement('div');
   c.className = 'obj card';
   c.style.setProperty('--r', (Math.random() * 10 - 5) + 'deg');
-  c.innerHTML = `<div class="inner"><div class="face back"><img src="../../assets/images/cards/back.webp" alt="Card back"></div><div class="face front"><img src="${d.src}" alt="${d.name}"></div></div>`;
+  c.innerHTML = `<div class="inner"><div class="face back"><img src="../assets/images/cards/back.webp" alt="Card back"></div><div class="face front"><img src="${d.src}" alt="${d.name}"></div></div>`;
   c.style.left = dr.left + 10 + 'px'; c.style.top = dr.top + 10 + 'px'; c.style.zIndex = ++z;
   $('desk').append(c); makeDraggable(c);
   c.addEventListener('tap', () => {

@@ -1,0 +1,91 @@
+/* page base */
+:root{color-scheme:light dark;--bg:light-dark(#2a1408,#160a04);--ink:#fff3e6;--accent:#ff6a1a;--paper:#fbf8f1;--kraft:#e6d5b6;--text:#24201b;--muted:#7a7066}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(120% 80% at 50% 0%,#5a2208 0%,var(--bg) 60%);color:var(--ink);font:16px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* header */
+header{max-width:1240px;margin:0 auto;padding:28px 20px 8px;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px}
+header h1{font:400 clamp(34px,5vw,52px)/1.05 "Instrument Serif",serif;margin:0}
+header p{margin:0;color:#f3cfae;max-width:44ch}
+
+/* shelf photo and book spines */
+.shelf{max-width:1240px;margin:8px auto 40px;padding:0 16px}
+.photo{position:relative;border-radius:14px;overflow:hidden;box-shadow:0 30px 80px #0008}
+.photo>img{display:block;width:100%;height:auto}
+.spine{position:absolute;border:0;padding:0;background:none;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.spine img{display:block;width:100%;height:100%;filter:brightness(.86) sepia(.08) drop-shadow(-.6vw 0 .7vw #3a24124d)}
+.spine::after{content:"";position:absolute;left:-6%;right:-6%;bottom:-1.5%;height:3%;background:radial-gradient(closest-side,#2a170966,#0000);pointer-events:none}
+.spine:hover,.spine:focus-visible{transform:translateY(-4%)}
+.spine.lift{transform:translateY(-14%)}
+.spine.out{visibility:hidden}
+.tag{position:absolute;left:50%;top:-1.9em;translate:-50% 0;white-space:nowrap;background:var(--accent);color:#fff;font:500 clamp(10px,1.2vw,14px)/1 "DM Sans";padding:.45em .7em;border-radius:999px;opacity:0;transition:opacity .2s;pointer-events:none}
+.spine:hover .tag,.spine:focus-visible .tag{opacity:1}
+@media (hover:none){.tag{opacity:1}}
+#s-jacob{left:38.82%;top:15.45%;width:7.41%;height:55.17%}
+#s-nt{left:46.82%;top:14.76%;width:6.6%;height:55.86%}
+
+/* open book overlay */
+.stage{position:fixed;inset:0;z-index:10;display:none;perspective:2600px;background:#0000;transition:background .5s,backdrop-filter .5s}
+.stage.on{display:block}
+.stage.show{background:#0b0603e0;backdrop-filter:blur(4px)}
+.fly{position:absolute;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.25,.75,.2,1)}
+.book{position:absolute;inset:0;transform-style:preserve-3d;pointer-events:none;transition:transform .7s cubic-bezier(.3,.6,.2,1)}
+.blk{position:absolute;top:0;height:100%;width:var(--pw);border-radius:2px;box-shadow:0 30px 70px #000b;transition:opacity .4s}
+.spf{position:absolute;top:0;height:100%;transform-origin:100% 50%;transform:rotateY(-90deg);background:center/100% 100% no-repeat;transition:opacity .3s}
+.leaf{position:absolute;top:0;height:100%;width:var(--pw);transform-origin:0 50%;transform-style:preserve-3d;transition:transform .75s cubic-bezier(.3,.6,.2,1),opacity .25s}
+.face{position:absolute;inset:0;pointer-events:auto;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;background:var(--paper);color:var(--text);font:400 max(12px,calc(var(--pw)*.036))/1.5 "EB Garamond",Georgia,serif}
+.face.b{transform:rotateY(180deg)}
+.face::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#0000002e,#0000 8%)}
+.face.b::after{background:linear-gradient(270deg,#0000002e,#0000 8%)}
+.face.cover{border-radius:0 4px 4px 0;background:#ddd}
+.face.cover::after{background:linear-gradient(90deg,#0004,#fff2 1.5%,#0000 4%)}
+.face.cover img{width:100%;height:100%;object-fit:cover;display:block}
+.pg{position:absolute;inset:0;padding:calc(var(--pw)*.09) calc(var(--pw)*.1);overflow:auto;scrollbar-width:thin}
+.bar{position:fixed;left:50%;bottom:14px;translate:-50% 0;display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center;opacity:0;transition:opacity .4s;width:max-content;max-width:calc(100vw - 24px)}
+.stage.ready .bar{opacity:1}
+.bar button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid #fff3e655;background:#ffffff12;color:var(--ink)}
+.bar button:hover{background:#ffffff24}
+.bar button:disabled{opacity:.35;cursor:default}
+.bar .x{background:var(--accent);border-color:var(--accent);color:#fff}
+#where{min-width:9em;text-align:center;color:#f3cfae;font-size:14px}
+
+/* page designs: scrapbook and essays */
+/* scrapbook pages */
+.scrap{background:var(--kraft) radial-gradient(#0000 60%,#6b4a2018) ;}
+.scrap .pg{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+.endp{background:#141414 radial-gradient(circle at 20% 30%,#fff 0 1px,#0000 2px) 0 0/calc(var(--pw)*.23) calc(var(--pw)*.31);color:#f4efe6}
+.endp .pg{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+.hand{font-family:Caveat,cursive;line-height:1.15}
+.big{font-size:2.6em;margin:0}
+.snap{position:relative;background:#fff;padding:.55em .55em 0;box-shadow:0 6px 16px #4a2e1040;rotate:-2deg;width:88%}
+.snap:nth-child(odd){rotate:1.6deg}
+.snap img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+.snap p{margin:0;padding:.35em 0 .5em;font:500 1.45em/1.1 Caveat,cursive;color:#2b2622}
+.tape{position:absolute;width:34%;height:1.5em;background:#f5ecd2b3;box-shadow:0 1px 2px #0002;top:-.7em;left:33%;rotate:-4deg}
+.note{max-width:24em}
+.note time{display:inline-block;font:500 .72em "DM Sans";color:#8a5a2b;border:1.5px solid #8a5a2b;padding:.2em .6em;border-radius:4px;rotate:-3deg;margin-bottom:.8em}
+.note h3{font:700 1.9em/1.05 Caveat,cursive;margin:0 0 .3em;color:#2b2622}
+.note p{margin:0;font-size:1em}
+.sm{font:400 .7em "DM Sans";color:#7a6a55;margin-top:1.2em}
+/* essay pages */
+.ess .pg{display:flex;flex-direction:column}
+.rh{display:flex;justify-content:space-between;font-style:italic;font-size:.78em;color:var(--muted);border-bottom:1px solid #d8d0c2;padding-bottom:.4em;margin-bottom:1.2em}
+.ess h2{font:400 2.2em/1.05 "Instrument Serif",serif;margin:0 0 .5em}
+.ess p{margin:0 0 .8em;hyphens:auto}
+.ess .dc::first-letter{float:left;font:400 3.3em/.8 "Instrument Serif",serif;padding:.06em .08em 0 0;color:#8b1d1d}
+.fn{margin-top:auto;display:flex;justify-content:space-between;align-items:baseline;font-size:.78em;color:var(--muted);padding-top:.6em}
+.fn button{background:none;border:0;color:#8b1d1d;font:italic 1em "EB Garamond";padding:.4em 0;text-decoration:underline}
+.gold{background:var(--paper) repeating-linear-gradient(45deg,#c9a75a22 0 2px,#0000 2px 14px)}
+.gold .pg{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;border:calc(var(--pw)*.045) solid #c9a75a;border-image:repeating-linear-gradient(90deg,#c9a75a 0 6px,#7a2b1a 6px 9px) 12}
+.gold h2{font:400 3em/1 "Instrument Serif",serif;color:#7a2b1a;margin:0 0 .3em}
+.toc h2{font:400 2em/1 "Instrument Serif",serif;margin:.2em 0 .8em}
+.toc ol{list-style:none;margin:0;padding:0}
+.toc li button{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:.6em;align-items:baseline;width:100%;text-align:left;background:none;border:0;border-bottom:1px dotted #bfb4a2;padding:.6em 0;font:400 1.05em/1.25 "EB Garamond";color:var(--text);min-height:44px}
+.toc li button:hover{color:#8b1d1d}
+.toc li i{color:#8b1d1d;font-style:normal;font-family:"Instrument Serif";font-size:1.2em}
+.toc li small{color:var(--muted);font-size:.85em}
+.toc .sm{margin-top:auto}
