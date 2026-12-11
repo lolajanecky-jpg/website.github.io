@@ -5,8 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Desk</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Ballet:opsz@16..72&family=Cedarville+Cursive&family=Coral+Pixels&family=IBM+Plex+Serif:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&family=Jacquard+12&family=Kumar+One+Outline&family=Pirata+One&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Cormorant+Garamond:wght@600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../assets/css/pagestyles/deskstyle.css">
 </head>
 <body>
@@ -41,7 +40,6 @@
     <p id="status" aria-live="polite"></p>
   </section>
 
-  <div class="obj prop coin" id="coin" title="Click to flip"><img src="../../assets/images/objects/coin-queen.webp" alt="Coin"></div>
   <div class="obj prop" id="pen"><img src="../../assets/images/objects/pen.webp" alt="Pen"></div>
   <div class="obj prop" id="lighter"><img src="../../assets/images/objects/lighter.webp" alt="Lighter"></div>
   <div class="obj prop" id="keyring"><img src="../../assets/images/objects/keyring.webp" alt="Keys"></div>
@@ -189,8 +187,8 @@ $('draw').onclick = () => {
     if (c.classList.contains('up')) updateCount(d.name);
   });
   let x = dr.right + 20 + (n % 5) * 40;
-  if (x > innerWidth - 185) x = Math.max(10, dr.left - 185 - (n % 5) * 40);
-  const y = Math.min(dr.top + (n % 3) * 16, innerHeight - 295);
+  if (x > innerWidth - 130) x = Math.max(10, dr.left - 130 - (n % 5) * 40);
+  const y = Math.min(dr.top + (n % 3) * 16, innerHeight - 200);
   requestAnimationFrame(() => {
     c.classList.add('landing');
     c.style.left = x + 'px'; c.style.top = y + 'px';
@@ -204,13 +202,6 @@ $('gather').onclick = () => {
 };
 reshuffleData(); updateCount();
 
-/* ---------- coin ---------- */
-const coin = $('coin'); let heads = true;
-coin.addEventListener('tap', () => {
-  heads = Math.random() < .5;
-  coin.classList.remove('spin'); void coin.offsetWidth; coin.classList.add('spin');
-  setTimeout(() => coin.querySelector('img').src = heads ? '../../assets/images/objects/coin-queen.webp' : '../../assets/images/objects/coin-bear.webp', 250);
-});
 </script>
 </body>
 </html>
