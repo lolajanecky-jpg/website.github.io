@@ -1,0 +1,91 @@
+/* indexstyle.css — home page: desk photo with a clickable monitor */
+
+:root{
+  color-scheme:light dark;
+  --bg:light-dark(#2a1408,#160a04);
+  --ink:#fff3e6;
+  --accent:#ff6a1a;
+  --blue:#1d7fd1;
+  --paper:light-dark(#fbf8f3,#14171c);
+  --text:light-dark(#1a1a1a,#eceae6);
+  --muted:light-dark(#6b6660,#9a958e);
+  --line:light-dark(#e6e0d6,#2a2f37);
+}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;background:radial-gradient(120% 80% at 50% 0%,#5a2208 0%,var(--bg) 60%);color:var(--ink);font:16px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* header */
+header{max-width:1240px;margin:0 auto;padding:28px 20px 8px;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px}
+header h1{font:400 clamp(34px,5vw,52px)/1.05 "Instrument Serif",serif;margin:0}
+header p{margin:0;color:#f3cfae;max-width:42ch}
+
+/* desk photo + blank screen */
+.desk{max-width:1240px;margin:8px auto 40px;padding:0 16px}
+.photo{position:relative;border-radius:14px;overflow:hidden;box-shadow:0 30px 80px #0008}
+.photo img{display:block;width:100%;height:auto}
+/* position of the monitor's screen inside the photo, in % of the photo */
+.screen{position:absolute;left:26.7%;top:10.3%;width:57.5%;height:61.5%;border:0;padding:0;border-radius:3px;
+  background:radial-gradient(130% 90% at 30% 20%,#1d2228 0%,#0a0c0f 55%,#050607 100%);
+  display:grid;place-items:center;overflow:hidden;transition:box-shadow .3s,filter .3s}
+.screen::after{content:"";position:absolute;inset:0;background:linear-gradient(125deg,#ffffff14 0%,transparent 35%);pointer-events:none}
+.screen:hover{box-shadow:0 0 0 2px #ff6a1a88,0 0 60px #ff6a1a55;filter:brightness(1.15)}
+.prompt{font:clamp(18px,3.6vw,44px)/1 "VT323",monospace;color:#7dffa0;text-shadow:0 0 10px #3dff7a88;letter-spacing:.02em}
+.prompt b{font-weight:400;animation:blink 1s steps(1) infinite}
+.hint{display:block;margin-top:.5em;font:clamp(11px,1.4vw,17px)/1.2 "VT323",monospace;color:#7dffa099;text-align:center}
+@keyframes blink{50%{opacity:0}}
+
+/* pop-up monitor */
+.pop{position:fixed;inset:0;z-index:10;display:none;place-items:center;padding:16px;background:#0000;transition:background .45s}
+.pop.on{display:grid}
+.pop.show{background:#0b0603d9;backdrop-filter:blur(4px)}
+.mon{width:min(1040px,96vw,calc((100vh - 40px) * 1.18));transform-origin:0 0;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.bezel{background:linear-gradient(#1b1b1d,#0c0c0d);border-radius:12px;padding:clamp(10px,2.2vw,26px) clamp(10px,2.2vw,26px) 0;box-shadow:0 40px 90px #000a,inset 0 1px 0 #ffffff18}
+.chin{height:clamp(24px,4vw,44px);display:flex;align-items:center;justify-content:flex-end;gap:10px;padding:0 6px}
+.chin i{width:10px;height:6px;border-radius:2px;background:#2b2b2e}
+.chin .led{width:8px;height:8px;border-radius:50%;background:#3dff7a;box-shadow:0 0 8px #3dff7a}
+.glass{aspect-ratio:5/4;max-height:calc(100vh - 110px);background:var(--paper);color:var(--text);display:flex;flex-direction:column;overflow:hidden;border-radius:2px}
+
+/* fake browser bar + tabs */
+.chrome{background:light-dark(#ece7df,#1e2228);border-bottom:1px solid var(--line);padding:8px 10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.dots{display:flex;gap:7px}
+.dots span,.dots button{width:13px;height:13px;border-radius:50%;border:0;padding:0;background:#febc2e}
+.dots button{background:#ff5f57;position:relative}
+.dots button::before{content:"";position:absolute;inset:-15px}
+.dots span:last-child{background:#28c840}
+.url{flex:1;min-width:140px;background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:5px 12px;font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.url b{color:var(--text);font-weight:500}
+.close{background:none;border:1px solid var(--line);color:var(--text);border-radius:8px;padding:5px 12px;font-size:13px;min-height:32px}
+.tabs{display:flex;gap:4px;padding:10px clamp(12px,3vw,32px) 0;border-bottom:1px solid var(--line);overflow-x:auto}
+.tabs button{background:none;border:0;border-bottom:3px solid transparent;color:var(--muted);padding:10px 14px;font-weight:500;min-height:44px;white-space:nowrap}
+.tabs button[aria-selected=true]{color:var(--text);border-color:var(--accent)}
+.view{flex:1;overflow:auto;padding:clamp(16px,3.5vw,40px) clamp(16px,4vw,48px) 40px}
+
+/* tab content */
+.view h2{font:400 clamp(32px,4.4vw,48px)/1.05 "Instrument Serif",serif;margin:0 0 6px}
+.view h3{font-size:13px;color:var(--accent);margin:28px 0 10px;font-weight:700}
+.lead{color:var(--muted);max-width:62ch;margin:0}
+.sample{font-size:13px;color:var(--muted);margin:0 0 14px}
+.job{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:4px 18px;padding:12px 0;border-top:1px solid var(--line)}
+.job time{color:var(--muted);font-size:14px}
+.job strong{display:block}
+.job p{margin:2px 0 0;color:var(--muted);font-size:15px}
+@media(max-width:560px){.job{grid-template-columns:1fr}}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:14px;margin-top:18px}
+.card{display:block;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:light-dark(#fff,#1a1e24);color:inherit;text-decoration:none;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-3px);box-shadow:0 10px 24px #0002}
+.card .art{height:110px;background:center/cover no-repeat}
+.card div{padding:12px 14px 14px}
+.card strong{display:block;font-size:17px}
+.card p{margin:4px 0 8px;color:var(--muted);font-size:15px}
+.card small{color:var(--blue);font-weight:500}
+.figs{display:flex;flex-wrap:wrap;gap:12px 36px;margin-top:18px}
+.figs b{display:block;font:400 40px/1 "Instrument Serif",serif;color:var(--accent)}
+.figs span{font-size:14px;color:var(--muted)}
+.course{display:grid;grid-template-columns:5.5em minmax(0,1fr) 3em;gap:12px;padding:10px 0;border-top:1px solid var(--line);align-items:baseline}
+.course code{font:500 14px "DM Sans",sans-serif;color:var(--blue)}
+.course em{font-style:normal;text-align:end;font-weight:700}

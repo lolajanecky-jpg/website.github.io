@@ -1,21 +1,138 @@
-<html>
-        <head>
-            <title> homepage</title>
-            <link rel="stylesheet" href="assets/css/pagestyles/indexstyle.css">
-        </head>
-        <body>
-            <h1>this is my first heading </h1>
-            <h2>heading 2</h2>
-            <h3> heading 3 </h3>
-            <h4> heading 4</h4>
-            <p> <b><i><u>welcome to my website.</u></i></b> there aint much here yet. 
-            <img src="assets/img/nouveaupalais.jpeg" alt="martini";>
-            <hr>
-            <a href="pages/about.html" target="blank" title="this is a tooltip" view about page >about page</a>
-            <a href="class_exercises/myfavouritecity.html" target="blank" title="this is a tooltip" view about page >myfavouritecity</a>
-            </p>
-        
-        
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Instrument+Serif&family=VT323&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/pagestyles/indexstyle.css">
+</head>
+<body>
 
-        </body>
+<header>
+  <h1>Welcome to my desk</h1>
+  <p>Click the monitor to see my resume, projects and academics.</p>
+</header>
+
+<main class="desk">
+  <div class="photo">
+    <img src="assets/images/monitor.webp" alt="a monitor in front of orange, yellow and blue stained glass, with a teacup and a plant">
+    <button class="screen" id="screen" type="button" aria-label="Open my portfolio on the monitor" aria-haspopup="dialog">
+      <span class="prompt">&gt; click here<b>_</b><span class="hint">to power on</span></span>
+    </button>
+  </div>
+</main>
+
+<div class="pop" id="pop" role="dialog" aria-modal="true" aria-label="Portfolio on my monitor">
+  <div class="mon" id="mon">
+    <div class="bezel">
+      <div class="glass">
+        <div class="chrome">
+          <div class="dots"><button id="x" type="button" aria-label="Close"></button><span></span><span></span></div>
+          <div class="url">https://<b>myportfolio.dev</b>/<span id="path">resume</span></div>
+          <button class="close" id="close" type="button">Power off</button>
+        </div>
+        <nav class="tabs" role="tablist" id="tabs">
+          <button role="tab" type="button" data-v="resume" aria-selected="true">Resume</button>
+          <button role="tab" type="button" data-v="projects" aria-selected="false">Projects</button>
+          <button role="tab" type="button" data-v="academics" aria-selected="false">Academics</button>
+        </nav>
+        <section class="view" id="view" role="tabpanel" tabindex="0"></section>
+      </div>
+      <div class="chin"><i></i><i></i><i></i><span class="led"></span></div>
+    </div>
+  </div>
+</div>
+
+<script>
+{
+/* ---- Tab content: edit the text below ---- */
+const pages={
+resume:`<p class="sample">Sample content: swap in your own details.</p>
+<h2>Alex Rivera</h2>
+<p class="lead">Information science student who turns messy data into tools people actually use. Comfortable between the database, the spreadsheet and the user interview.</p>
+<h3>Experience</h3>
+${[
+ ["2025 – now","Data Assistant, University Library","Built a dashboard tracking 40k+ annual loans; automated weekly reports with Python and SQL."],
+ ["2023 – 2025","Web Coordinator, Campus Arts Collective","Redesigned the collective's site and grew newsletter sign-ups by a third."],
+ ["2022 – 2023","Research Intern, Digital Humanities Lab","Cleaned and catalogued 2,000 archival records for an open collection."]
+].map(([t,r,d])=>`<div class="job"><time>${t}</time><div><strong>${r}</strong><p>${d}</p></div></div>`).join('')}
+<h3>Skills</h3>
+<div class="chips">${["SQL","Python","Excel","Tableau","HTML & CSS","JavaScript","UX research","Metadata","Git"].map(s=>`<span>${s}</span>`).join('')}</div>
+<h3>Education</h3>
+<div class="job"><time>2024 – 2026</time><div><strong>Master of Information Science</strong><p>Data management and information systems stream</p></div></div>`,
+
+/* Projects: [title, description, tags, link, background (image url or CSS gradient)] */
+projects:`<h2>Projects</h2>
+<p class="lead">Things I've built, designed or broken on purpose.</p>
+<div class="cards">${[
+ ["The desk","A desk you can play with: drag objects around, write in the notebook and draw tarot cards.","HTML · CSS · JavaScript","pages/desk.html","url(assets/images/desk.webp)"],
+ ["My favourite city","A first HTML page: where to go in Montreal.","HTML","class_exercises/myfavouritecity.html","linear-gradient(135deg,#e8380d,#f7c21a)"],
+ ["Week 9: Bootstrap","In-class exercise theming Bootstrap with my own stylesheet.","Bootstrap · CSS","class_exercises/week9_inclass.html","linear-gradient(135deg,#2f574d,#a7ffed)"]
+].map(([n,d,t,h,bg])=>`<a class="card" href="${h}"><div class="art" style="background-image:${bg}"></div><div><strong>${n}</strong><p>${d}</p><small>${t}</small></div></a>`).join('')}</div>`,
+
+academics:`<p class="sample">Sample content: swap in your own program and grades.</p>
+<h2>Academics</h2>
+<p class="lead">Master of Information Science, data management stream.</p>
+<div class="figs"><div><b>3.8</b><span>GPA out of 4.0</span></div><div><b>10</b><span>Courses completed</span></div><div><b>2026</b><span>Expected graduation</span></div></div>
+<h3>Selected courses</h3>
+${[
+ ["INFS 625","Information systems group project","A"],
+ ["INFS 610","Database design and SQL","A"],
+ ["INFS 640","Data visualization","A-"],
+ ["INFS 655","User experience research","A"],
+ ["INFS 670","Metadata and digital collections","B+"]
+].map(([c,n,g])=>`<div class="course"><code>${c}</code><span>${n}</span><em>${g}</em></div>`).join('')}
+<h3>Awards</h3>
+<div class="chips"><span>Dean's list, 2025</span><span>Graduate research scholarship</span></div>`
+};
+
+/* ---- Monitor pop-up behaviour ---- */
+const screen=document.getElementById('screen'),pop=document.getElementById('pop'),mon=document.getElementById('mon'),
+  view=document.getElementById('view'),tabs=document.getElementById('tabs'),path=document.getElementById('path');
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+function show(v){
+  if(!pages[v])v='resume';
+  view.innerHTML=pages[v];view.scrollTop=0;path.textContent=v;
+  for(const b of tabs.children)b.setAttribute('aria-selected',b.dataset.v===v);
+}
+/* transform that makes the pop-up monitor sit exactly over the screen in the photo */
+function fromScreen(){
+  const a=screen.getBoundingClientRect(),b=mon.getBoundingClientRect();
+  return `translate(${a.left-b.left}px,${a.top-b.top}px) scale(${a.width/b.width},${a.height/b.height})`;
+}
+function open(){
+  pop.classList.add('on');
+  mon.style.transition='none';mon.style.transform=fromScreen();
+  mon.offsetWidth;
+  mon.style.transition='';mon.style.transform='none';
+  pop.classList.add('show');
+  document.body.style.overflow='hidden';
+  tabs.querySelector('[aria-selected=true]').focus();
+}
+function close(){
+  pop.classList.remove('show');
+  mon.style.transform=fromScreen();
+  setTimeout(()=>{pop.classList.remove('on');document.body.style.overflow='';screen.focus()},reduce?0:480);
+}
+screen.addEventListener('click',open);
+document.getElementById('close').addEventListener('click',close);
+document.getElementById('x').addEventListener('click',close);
+pop.addEventListener('click',e=>{if(e.target===pop)close()});
+addEventListener('keydown',e=>{
+  if(!pop.classList.contains('on'))return;
+  if(e.key==='Escape')close();
+  const t=[...tabs.children],i=t.findIndex(b=>b.getAttribute('aria-selected')==='true');
+  if(document.activeElement.parentNode===tabs&&(e.key==='ArrowRight'||e.key==='ArrowLeft')){
+    const n=t[(i+(e.key==='ArrowRight'?1:t.length-1))%t.length];show(n.dataset.v);n.focus();
+  }
+});
+tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.v)});
+show('resume');
+}
+</script>
+</body>
 </html>
