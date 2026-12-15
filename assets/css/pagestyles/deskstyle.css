@@ -68,10 +68,10 @@ button{font:inherit;cursor:pointer}
 .stack .c{position:absolute;inset:0;background:url(../../images/cards/back.webp) center/100% 100%;box-shadow:0 2px 4px rgba(0,0,0,.5)}
 .stack.empty{opacity:.2}
 .deck .btns{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px}
-.deck button{background:transparent;border:0;color:#14373e;padding:2px 8px;font-size: 40px; 
-  font-family: var(--ballet);line-height: 60px;text-shadow: 1px 1px 2px rgb(201, 215, 239), 0 0 25px rgb(16, 223, 219), 0 0 5px rgb(238, 243, 255);}
+.deck button{background:transparent;border:0;color:#b1e5f6;padding:2px 8px;font-size: 45px; 
+  font-family: var(--ballet);line-height: 60px;text-shadow: 1px 1px 2px rgb(7, 53, 78), 0 0 25px rgb(4, 96, 96), 0 0 5px rgb(2, 61, 77);}
 .deck button:hover{text-decoration:underline}
-.deck p{margin:6px 0 0;font-size:16px;min-height:2.6em;color:#fff;font:var(--ballet):0 1px 3px #000}
+.deck p{margin:6px 0 0;font-size:18px;min-height:2.6em;color:#fff;font:var(--ballet):0 1px 3px #000}
 .card{width:165px;height:285px;perspective:700px}
 .card .inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .5s}
 .card.up .inner{transform:rotateY(180deg)}
