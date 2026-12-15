@@ -13,7 +13,7 @@ body{
   background:var(--bg);font-family:(--serif);color:#fff;
 }
 
-/* the desk: a framed 4:3 photo, same size and spacing as the photos on the other pages */
+/* the desk*/
 #desk{position:relative;display:block;width:calc(100% - 32px);max-width:1400px;margin:8px auto 40px;aspect-ratio:4/3;container-type:inline-size;
   background:var(--bg) url(../../images/desk.webp) center/cover no-repeat;}
 

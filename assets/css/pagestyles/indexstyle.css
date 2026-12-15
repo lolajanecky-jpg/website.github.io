@@ -74,7 +74,7 @@ button{font:inherit;cursor:pointer}
 }
 /* tab content */
 .view h2{font:400 clamp(32px,4.4vw,48px)/1.05 var(--serif);margin:0 0 6px}
-.view h3{font-size:13px;color:var(--accent);margin:28px 0 10px;font-weight:700}
+.view h3{font-size:18px;color:var(--accent);margin:28px 0 10px;font-weight:700}
 .lead{color:var(--muted);max-width:50ch;margin:0}
 .job{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:4px 18px;padding:12px 0;border-top:1px solid var(--line)}
 .job time{color:var(--muted);font-size:14px}
