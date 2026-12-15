@@ -9,6 +9,7 @@
   --text:#1a1a1a;
   --muted:#4c5b87;
   --line:#e6e0d6;
+ 
   /* fonts */
   --apple: "Homemade Apple", cursive;font-weight: 400; font-style: normal; 
   --serif:'Cormorant Garamond',Georgia,serif; 
@@ -29,7 +30,7 @@ button{font:inherit;cursor:pointer}
 .photo{position:relative;overflow:hidden;box-shadow:0 30px 80px #0008}
 .photo img{display:block;width:100%;height:auto}
 
-/* position of the monitor's screen inside the photo, in % of the photo */
+/* position of the monitor's screen inside the photo */
 .screen{position:absolute;left:26.7%;top:10.3%;width:57.5%;height:61.5%;border:0;padding:0;border-radius:0;
   background:radial-gradient(130% 90% at 30% 20%,#1d2228 0%,#0a0c0f 55%,#050607 100%);
   display:grid;place-items:center;overflow:hidden;transition:box-shadow .3s,filter .3s}
