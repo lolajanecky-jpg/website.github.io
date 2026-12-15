@@ -20,7 +20,6 @@
   <h1>Welcome to my computer</h1>
   <p>Click the monitor to see my resume, projects and academics.</p>
 </header>
-
 <main class="desk">
   <div class="photo">
     <img src="assets/images/monitor.webp" alt="a monitor in front of orange, yellow and blue stained glass, with a teacup and a plant">
@@ -29,7 +28,6 @@
     </button>
   </div>
 </main>
-
 <div class="pop" id="pop" role="dialog" aria-modal="true" aria-label="Portfolio on my monitor">
   <div class="mon" id="mon">
     <div class="bezel">
@@ -53,7 +51,8 @@
 
 <script>
 {
-/* ---- Tab content: edit the text below ---- */
+
+  /* ---- Tab content: edit the text below ---- */
 const pages={
 resume:
 `<h2>Lola Janecky</h2>
@@ -68,11 +67,10 @@ ${[
 ].map(([t,r,d])=>`<div class="job"><time>${t}</time><div><strong>${r}</strong><p>${d}</p></div></div>`).join('')}
 <h3>Skills</h3>
 <div class="chips">${["Excel","HTML & CSS","UX research","Metadata","Git"].map(s=>`<span>${s}</span>`).join('')}</div>
-
 <h3>Education</h3>
 <div class="job"><time>2024 – 2026</time><div><strong>Master of Library and Information Science</strong><p>McGill University</p></div></div>
 <div class="job"><time>2019 – 2023</time><div><strong>Bachelor of Arts - Honours History </strong><p>McGill University </p></div></div>`,
-
+/* .map() turns each [code, name] pair into one row of HTML. join('') glues the rows together into one string.*/
 
 /* Projects: [title, description, tags, link, background (image url or CSS gradient)] */
 projects:`<h2>Projects and Publications</h2>

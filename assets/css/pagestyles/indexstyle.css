@@ -77,13 +77,16 @@ button{font:inherit;cursor:pointer}
 .view h2{font:400 clamp(32px,4.4vw,48px)/1.05 var(--serif);margin:0 0 6px}
 .view h3{font-size:18px;color:var(--accent);margin:28px 0 10px;font-weight:700}
 .lead{color:var(--muted);max-width:50ch;margin:0}
+/*job experience*/
 .job{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:4px 18px;padding:12px 0;border-top:1px solid var(--line)}
 .job time{color:var(--muted);font-size:14px}
 .job strong{display:block}
 .job p{margin:2px 0 0;color:var(--muted);font-size:15px}
 @media(max-width:560px){.job{grid-template-columns:1fr}}
+/*skills*/
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chips span{border:1px solid var(--line);padding:4px 12px;font-size:14px}
+/*project cards*/
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:14px;margin-top:18px}
 .card{display:block;border:1px solid var(--line);overflow:hidden;background:#fff;color:inherit;text-decoration:none;transition:transform .2s,box-shadow .2s}
 .card:hover{transform:translateY(-3px);box-shadow:0 10px 24px #0002}
@@ -92,6 +95,7 @@ button{font:inherit;cursor:pointer}
 .card strong{display:block;font-size:17px}
 .card p{margin:4px 0 8px;color:var(--muted);font-size:15px}
 .card small{color:var(--skill);font-weight:500}
+/*classes*/
 .figs{display:flex;flex-wrap:wrap;gap:12px 36px;margin-top:18px}
 .figs b{display:block;font:400 40px/1 "Instrument Serif",serif;color:var(--accent)}
 .figs span{font-size:14px;color:var(--muted)}

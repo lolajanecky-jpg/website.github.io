@@ -1,4 +1,4 @@
-/* site menu and page header: shared by every page (Home, Desk, Bookshelf) */
+/* site menu and page header: shared by every page */
 .site-menu{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px}
 .site-menu a{display:inline-flex;align-items:center;min-height:40px;padding:0 18px;
     background:#447dae53;color:#daf3ff;font: 20px/1 var(--special);

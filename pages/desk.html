@@ -62,17 +62,19 @@
 /* ---------- dragging ---------- */
 /* positions are measured from the desk area (below the header), not the whole window */
 const deskBox = () => document.getElementById('desk').getBoundingClientRect();
-let z = 10;/* scale every object to the photo's width */
+let z = 10;
+/* scale every object to the photo's width */
 const desk = document.getElementById('desk');
 const fit = () => desk.style.setProperty('--s', Math.min(1, desk.clientWidth / 1400));
 addEventListener('resize', fit); fit();
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* make objects draggable */
 function makeDraggable(el){
   el.addEventListener('pointerdown', e => {
     if (e.button !== 0 || e.target.closest('textarea,input,button,#list')) return;
     const r = el.getBoundingClientRect(), d0 = deskBox();
     const ox = e.clientX - r.left, oy = e.clientY - r.top, sx = e.clientX, sy = e.clientY;
-    /* gap between the object's layout box and what you see (it may be scaled or tilted) */
+    /* gap between the object's layout box and what you see */
     const gx = el.offsetLeft - (r.left - d0.left), gy = el.offsetTop - (r.top - d0.top);
     let moved = false;
     el.style.zIndex = ++z;
@@ -106,7 +108,10 @@ const nb = $('nb'), title = $('title'), text = $('text');
 let state = { pages:[{title:'',text:''}], i:0 };
 try { const s = JSON.parse(localStorage.getItem('deskNotebook')); if (s && s.pages && s.pages.length) state = s; } catch(e){}
 const save = () => { try { localStorage.setItem('deskNotebook', JSON.stringify(state)); } catch(e){} };
+/* save() turns state into text with JSON.stringify and stores it in local storage
+under the name deskNotebook. */
 
+/*copies the current page's title and text into the two boxes*/
 function render(){
   const p = state.pages[state.i];
   title.value = p.title; text.value = p.text;
@@ -133,6 +138,7 @@ function flip(page, origin, swap){
     half.cancel(); // release the first half, or the page stays turned sideways
   };
 }
+/*animates the right page */
 function go(n){
   if (n === state.i) return;
   const dir = n > state.i ? 1 : -1;
@@ -152,7 +158,7 @@ $('dl').onclick = () => {
   const url = URL.createObjectURL(new Blob([p.text], {type:'text/plain;charset=utf-8'}));
   const a = document.createElement('a'); a.href = url; a.download = name + '.txt';
   document.body.append(a); a.click(); a.remove(); URL.revokeObjectURL(url);
-};
+}; /*The Download button saves the notebook page as a .txt file*/
 nb.addEventListener('tap', () => {
   if (nb.classList.contains('is-open')) return;
   nb.classList.add('is-open');
@@ -165,16 +171,32 @@ $('close').onclick = () => { nb.classList.remove('is-open'); nb.style.setPropert
 render();
 
 /* ---------- tarot ---------- */
-const cards = [["The Chariot","the-chariot"],["Death","death"],["The Devil","the-devil"],["The Emperor","the-emperor"],["The Empress","the-empress"],["The Fool","the-fool"],["Wheel of Fortune","wheel-of-fortune"],["Justice","justice"],["Judgement","judgement"],["The Hanged Man","the-hanged-man"],["The Hermit","the-hermit"],["The Hierophant","the-hierophant"],["The Lovers","the-lovers"],["The Magician","the-magician"],["The Moon","the-moon"],["The High Priestess","the-high-priestess"],["The Star","the-star"],["Strength","strength"],["The Sun","the-sun"],["Temperance","temperance"],["The Tower","the-tower"],["The World","the-world"],["Ace of Cups","ace-of-cups"],["Two of Cups","two-of-cups"],["Three of Cups","three-of-cups"],["Four of Cups","four-of-cups"],["Five of Cups","five-of-cups"],["Six of Cups","six-of-cups"],["Seven of Cups","seven-of-cups"],["Eight of Cups","eight-of-cups"],["Nine of Cups","nine-of-cups"],["Ten of Cups","ten-of-cups"],["King of Cups","king-of-cups"],["Knight of Cups","knight-of-cups"],["Page of Cups","page-of-cups"],["Queen of Cups","queen-of-cups"],["Ace of Pentacles","ace-of-pentacles"],["Two of Pentacles","two-of-pentacles"],["Three of Pentacles","three-of-pentacles"],["Four of Pentacles","four-of-pentacles"],["Five of Pentacles","five-of-pentacles"],["Six of Pentacles","six-of-pentacles"],["Seven of Pentacles","seven-of-pentacles"],["Eight of Pentacles","eight-of-pentacles"],["Nine of Pentacles","nine-of-pentacles"],["Ten of Pentacles","ten-of-pentacles"],["King of Pentacles","king-of-pentacles"],["Knight of Pentacles","knight-of-pentacles"],["Page of Pentacles","page-of-pentacles"],["Queen of Pentacles","queen-of-pentacles"],["Ace of Swords","ace-of-swords"],["Two of Swords","two-of-swords"],["Three of Swords","three-of-swords"],["Four of Swords","four-of-swords"],["Five of Swords","five-of-swords"],["Six of Swords","six-of-swords"],["Seven of Swords","seven-of-swords"],["Eight of Swords","eight-of-swords"],["Nine of Swords","nine-of-swords"],["Ten of Swords","ten-of-swords"],["King of Swords","king-of-swords"],["Knight of Swords","knight-of-swords"],["Page of Swords","page-of-swords"],["Queen of Swords","queen-of-swords"],["Ace of Wands","ace-of-wands"],["Two of Wands","two-of-wands"],["Three of Wands","three-of-wands"],["Four of Wands","four-of-wands"],["Five of Wands","five-of-wands"],["Six of Wands","six-of-wands"],["Seven of Wands","seven-of-wands"],["Eight of Wands","eight-of-wands"],["Nine of Wands","nine-of-wands"],["Ten of Wands","ten-of-wands"],["King of Wands","king-of-wands"],["Knight of Wands","knight-of-wands"],["Page of Wands","page-of-wands"],["Queen of Wands","queen-of-wands"]].map(([name, f]) => ({name, src:`../assets/images/cards/${f}.webp`}));
+const cards = [["The Chariot","the-chariot"],["Death","death"],["The Devil","the-devil"],["The Emperor","the-emperor"],["The Empress","the-empress"],["The Fool","the-fool"],["Wheel of Fortune","wheel-of-fortune"],["Justice","justice"],
+["Judgement","judgement"],["The Hanged Man","the-hanged-man"],["The Hermit","the-hermit"],["The Hierophant","the-hierophant"],["The Lovers","the-lovers"],["The Magician","the-magician"],["The Moon","the-moon"],
+["The High Priestess","the-high-priestess"],["The Star","the-star"],["Strength","strength"],["The Sun","the-sun"],["Temperance","temperance"],["The Tower","the-tower"],["The World","the-world"],["Ace of Cups","ace-of-cups"],
+["Two of Cups","two-of-cups"],["Three of Cups","three-of-cups"],["Four of Cups","four-of-cups"],["Five of Cups","five-of-cups"],["Six of Cups","six-of-cups"],["Seven of Cups","seven-of-cups"],["Eight of Cups","eight-of-cups"],
+["Nine of Cups","nine-of-cups"],["Ten of Cups","ten-of-cups"],["King of Cups","king-of-cups"],["Knight of Cups","knight-of-cups"],["Page of Cups","page-of-cups"],["Queen of Cups","queen-of-cups"],
+["Ace of Pentacles","ace-of-pentacles"],["Two of Pentacles","two-of-pentacles"],["Three of Pentacles","three-of-pentacles"],["Four of Pentacles","four-of-pentacles"],["Five of Pentacles","five-of-pentacles"],
+["Six of Pentacles","six-of-pentacles"],["Seven of Pentacles","seven-of-pentacles"],["Eight of Pentacles","eight-of-pentacles"],["Nine of Pentacles","nine-of-pentacles"],["Ten of Pentacles","ten-of-pentacles"],
+["King of Pentacles","king-of-pentacles"],["Knight of Pentacles","knight-of-pentacles"],["Page of Pentacles","page-of-pentacles"],["Queen of Pentacles","queen-of-pentacles"],["Ace of Swords","ace-of-swords"],
+["Two of Swords","two-of-swords"],["Three of Swords","three-of-swords"],["Four of Swords","four-of-swords"],["Five of Swords","five-of-swords"],["Six of Swords","six-of-swords"],["Seven of Swords","seven-of-swords"],
+["Eight of Swords","eight-of-swords"],["Nine of Swords","nine-of-swords"],["Ten of Swords","ten-of-swords"],["King of Swords","king-of-swords"],["Knight of Swords","knight-of-swords"],["Page of Swords","page-of-swords"],
+["Queen of Swords","queen-of-swords"],["Ace of Wands","ace-of-wands"],["Two of Wands","two-of-wands"],["Three of Wands","three-of-wands"],["Four of Wands","four-of-wands"],["Five of Wands","five-of-wands"],["Six of Wands","six-of-wands"],
+["Seven of Wands","seven-of-wands"],["Eight of Wands","eight-of-wands"],["Nine of Wands","nine-of-wands"],["Ten of Wands","ten-of-wands"],["King of Wands","king-of-wands"],["Knight of Wands","knight-of-wands"],["Page of Wands","page-of-wands"],["Queen of Wands","queen-of-wands"]
+].map(([name, f]) => ({name, src:`../assets/images/cards/${f}.webp`}));
+/*maps each card name to its image file*/
 
 let deck = [], drawn = [];
+/*deck: numbers of the cards you can still draw drawn: numbers of the cards currently on the desk.*/
 const stack = $('stack'), status = $('status');
 for (let k = 0; k < 6; k++){ const c = document.createElement('div'); c.className = 'c'; c.style.transform = `translate(${k * -.6}px,${k * -.8}px)`; stack.append(c); }
+/*.stack .c stacks six cards in the same spot and gives each the card-back image and a small shadow.*/
 
 function reshuffleData(){
   deck = cards.map((_, i) => i).filter(i => !drawn.includes(i));
   for (let i = deck.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [deck[i], deck[j]] = [deck[j], deck[i]]; }
-}
+} /*turns the card list into its numbers;excludes cards on desk; starting with the last card i, it picks a random position j from 0 up to i, then swaps the two cards.*/
+
 function updateCount(msg){
   stack.classList.toggle('empty', deck.length === 0);
   status.textContent = msg || `${deck.length} cards`;
@@ -190,8 +212,12 @@ function shuffleAnim(){
 $('shuffle').onclick = () => { reshuffleData(); shuffleAnim(); updateCount(`Shuffled. ${deck.length} cards`); };
 $('draw').onclick = () => {
   if (!deck.length){ updateCount('The deck is empty. Gather the cards to start again.'); return; }
+  /*!deck.length is true when the length is 0. return stops the function.*/
+
   const idx = deck.pop();
   drawn.push(idx);
+  /*removes the last number from deck and adds it to drawn. The card has now moved from one list to the other*/
+
   const D = deskBox(), R = $('deck').getBoundingClientRect(), n = drawn.length - 1, d = cards[idx];
   const dr = {left:R.left - D.left, right:R.right - D.left, top:R.top - D.top};
   const c = document.createElement('div');
