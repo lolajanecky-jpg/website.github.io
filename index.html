@@ -6,7 +6,7 @@
 <title>Home</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Instrument+Serif&family=VT323&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Ballet:opsz@16..72&family=Henny+Penny&family=Homemade+Apple&family=Special+Elite&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/pagestyles/indexstyle.css">
 <link rel="stylesheet" href="assets/css/menusheet.css">
 </head>
@@ -16,7 +16,6 @@
   <nav class="site-menu" aria-label="Site">
     <a href="index.html" aria-current="page">Home</a>
     <a href="pages/desk.html">Desk</a>
-    <a href="pages/bookshelf.html">Bookshelf</a>
   </nav>
   <h1>Welcome to my computer</h1>
   <p>Click the monitor to see my resume, projects and academics.</p>
@@ -56,44 +55,50 @@
 {
 /* ---- Tab content: edit the text below ---- */
 const pages={
-resume:`<p class="sample">Sample content: swap in your own details.</p>
-<h2>Alex Rivera</h2>
-<p class="lead">Information science student who turns messy data into tools people actually use. Comfortable between the database, the spreadsheet and the user interview.</p>
-<h3>Experience</h3>
+resume:
+`<h2>Lola Janecky</h2>
+<p class="lead">Master of Information Studies student researching user-experience design and human-computer interaction
+<h3> Contact </h3>
+<p class"lead">lola.janecky@gmail.com
+  <h3>Experience</h3>
 ${[
- ["2025 – now","Data Assistant, University Library","Built a dashboard tracking 40k+ annual loans; automated weekly reports with Python and SQL."],
- ["2023 – 2025","Web Coordinator, Campus Arts Collective","Redesigned the collective's site and grew newsletter sign-ups by a third."],
- ["2022 – 2023","Research Intern, Digital Humanities Lab","Cleaned and catalogued 2,000 archival records for an open collection."]
+ ["September 2026 – Present","Research Assistant, The Feather Book Project","Ongoing development and management of the Featherbook Project website and associated web assets in Drupal."],
+ ["January 2026 – Present","Graduate Researcher, Input Devices and Music Interaction Laboratory","Creation and management of  website and GitHub assets to support research accessibility and development of classification and documentation standards for physical music technologies"],
+ ["May 2022 – December 2025","Policy Analyst, Treasury Board of Canada Secretariat","Established metadata and data reference standards for the Government of Canada’s open data program and designed the process governing the development of new government reference data standards"]
 ].map(([t,r,d])=>`<div class="job"><time>${t}</time><div><strong>${r}</strong><p>${d}</p></div></div>`).join('')}
 <h3>Skills</h3>
-<div class="chips">${["SQL","Python","Excel","Tableau","HTML & CSS","JavaScript","UX research","Metadata","Git"].map(s=>`<span>${s}</span>`).join('')}</div>
+<div class="chips">${["Excel","HTML & CSS","UX research","Metadata","Git"].map(s=>`<span>${s}</span>`).join('')}</div>
+
 <h3>Education</h3>
-<div class="job"><time>2024 – 2026</time><div><strong>Master of Information Science</strong><p>Data management and information systems stream</p></div></div>`,
+<div class="job"><time>2024 – 2026</time><div><strong>Master of Library and Information Science</strong><p>McGill University</p></div></div>
+<div class="job"><time>2019 – 2023</time><div><strong>Bachelor of Arts - Honours History </strong><p>McGill University </p></div></div>`,
+
 
 /* Projects: [title, description, tags, link, background (image url or CSS gradient)] */
-projects:`<h2>Projects</h2>
+projects:`<h2>Thesis Research</h2>
 <p class="lead">Things I've built, designed or broken on purpose.</p>
 <div class="cards">${[
- ["The desk","A desk you can play with: drag objects around, write in the notebook and draw tarot cards.","HTML · CSS · JavaScript","pages/desk.html","url(assets/images/desk.webp)"],
- ["The bookshelf","Pull a book off the shelf: one opens into a scrapbook, the other into a book of essays.","HTML · CSS · JavaScript","pages/bookshelf.html","url(assets/images/bookshelf.webp)"],
- ["My favourite city","A first HTML page: where to go in Montreal.","HTML","class_exercises/myfavouritecity.html","linear-gradient(135deg,#e8380d,#f7c21a)"],
- ["Week 9: Bootstrap","In-class exercise theming Bootstrap with my own stylesheet.","Bootstrap · CSS","class_exercises/week9_inclass.html","linear-gradient(135deg,#2f574d,#a7ffed)"]
-].map(([n,d,t,h,bg])=>`<a class="card" href="${h}"><div class="art" style="background-image:${bg}"></div><div><strong>${n}</strong><p>${d}</p><small>${t}</small></div></a>`).join('')}</div>`,
+ ["My desk","A version of my desk: drag objects around, write in the notebook and draw tarot cards.","HTML · CSS · JavaScript","pages/desk.html","url(assets/images/projects/deskitems.png)"],
+ ["IDMIL Repository","Ongoing reorganization of the IDMIL repository collection","HTML · CSS ","https://github.com/IDMIL/IDMIL-Interface-Repository","url(assets/images/projects/githubrepo.jpeg)"],
+ ["The Feather Book Project website","Webpage for the Feather Book Project. In early development.","HTML · CSS ","https://www.mcgill.ca/featherbookproject/home","url(assets/images/projects/featherbook.png)"],
+ ["Indian Ocean World Centre working paper publication","At the Helm of the Harem: Eunuchs and Their Function in the 9th/10th Century Abbasid Court","Publication","https://iowcwp.mcgill.ca/article/view/29","url(assets/images/projects/iowc.png)"]
+].map(([n,d,t,h,bg])=>`<a class="card" href="${h}"${h.startsWith('http')?' target="_blank" rel="noopener"':''}><div class="art" style="background-image:${bg}"></div><div><strong>${n}</strong><p>${d}</p><small>${t}</small></div></a>`).join('')}</div>`,
 
-academics:`<p class="sample">Sample content: swap in your own program and grades.</p>
+academics:`
 <h2>Academics</h2>
-<p class="lead">Master of Information Science, data management stream.</p>
-<div class="figs"><div><b>3.8</b><span>GPA out of 4.0</span></div><div><b>10</b><span>Courses completed</span></div><div><b>2026</b><span>Expected graduation</span></div></div>
-<h3>Selected courses</h3>
+<p class="lead">Master of Information Science </p>
+<h3>Completed Courses</h3>
 ${[
- ["INFS 625","Information systems group project","A"],
- ["INFS 610","Database design and SQL","A"],
- ["INFS 640","Data visualization","A-"],
- ["INFS 655","User experience research","A"],
- ["INFS 670","Metadata and digital collections","B+"]
-].map(([c,n,g])=>`<div class="course"><code>${c}</code><span>${n}</span><em>${g}</em></div>`).join('')}
-<h3>Awards</h3>
-<div class="chips"><span>Dean's list, 2025</span><span>Graduate research scholarship</span></div>`
+ ["INFS 625","Information Architecture"],
+ ["INFS 634","Web System Design and Management"],
+ ["INFS 642","Preservation Management"],
+ ["INFS 611","Research Principles and Analysis"],
+ ["INFS 627","User-Centered Design"],
+ ["INFS 617","Infomartion System Design"],
+ ["INFS 603","Thesis Research"],
+ ["INFS 604","Thesis Research"],
+ ["INFS 605","Thesis Research"],
+].map(([c,n])=>`<div class="course"><code>${c}</code><span>${n}</span></div>`).join('')}`
 };
 
 /* ---- Monitor pop-up behaviour ---- */

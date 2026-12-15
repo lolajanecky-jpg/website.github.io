@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Desk</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=DM+Sans:opsz,wght@9..40,400;9..40,500&family=Cormorant+Garamond:wght@600&family=Instrument+Serif&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Ballet:opsz@16..72&family=Henny+Penny&family=Homemade+Apple&family=Special+Elite&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/css/pagestyles/deskstyle.css">
 <link rel="stylesheet" href="../assets/css/menusheet.css">
 </head>
@@ -14,13 +15,11 @@
   <nav class="site-menu" aria-label="Site">
     <a href="../index.html">Home</a>
     <a href="desk.html" aria-current="page">Desk</a>
-    <a href="bookshelf.html">Bookshelf</a>
   </nav>
   <h1>Welcome to my desk</h1>
   <p>Drag anything around, write in the notebook, or draw a tarot card.</p>
 </header>
 <main id="desk">
-  
   <section class="obj nb" id="nb" aria-label="Notebook">
     <div class="cover"><img src="../assets/images/objects/notebook-closed.webp" alt="Closed notebook. Click to open."></div>
     <div class="open">
@@ -67,7 +66,7 @@ let z = 10;
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 function makeDraggable(el){
   el.addEventListener('pointerdown', e => {
-    if (e.button !== 0 || e.target.closest('textarea,input,button,.corner,#list')) return;
+    if (e.button !== 0 || e.target.closest('textarea,input,button,#list')) return;
     const r = el.getBoundingClientRect(), d0 = deskBox();
     const ox = e.clientX - r.left, oy = e.clientY - r.top, sx = e.clientX, sy = e.clientY;
     /* gap between the object's layout box and what you see (it may be scaled or tilted) */
@@ -124,16 +123,17 @@ function flip(page, origin, swap){
   if (reduce) { swap(); return; }
   const sign = origin === 'left' ? -1 : 1;
   const t = d => `perspective(1200px) rotateY(${d}deg)`;
-  page.animate([{transform:t(0)},{transform:t(sign*90)}], {duration:220, easing:'ease-in', fill:'forwards'}).onfinish = () => {
+  const half = page.animate([{transform:t(0)},{transform:t(sign*90)}], {duration:220, easing:'ease-in', fill:'forwards'});
+  half.onfinish = () => {
     swap();
     page.animate([{transform:t(-sign*90)},{transform:t(0)}], {duration:260, easing:'ease-out'});
+    half.cancel(); // release the first half, or the page stays turned sideways
   };
 }
 function go(n){
   if (n === state.i) return;
   const dir = n > state.i ? 1 : -1;
-  const target = document.querySelector(dir > 0 ? '.right' : '.left');
-  flip(target, dir > 0 ? 'left' : 'right', () => { state.i = n; render(); save(); });
+  flip(document.querySelector('.right'), dir > 0 ? 'left' : 'right', () => { state.i = n; render(); save(); });
 }
 title.oninput = () => { state.pages[state.i].title = title.value; save(); const b = $('list').children[state.i]; if (b) b.firstChild.textContent = title.value || `Untitled ${state.i + 1}`; };
 text.oninput = () => { state.pages[state.i].text = text.value; save(); };
