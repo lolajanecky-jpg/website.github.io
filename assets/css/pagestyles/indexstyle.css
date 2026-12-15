@@ -35,9 +35,9 @@ button{font:inherit;cursor:pointer}
   display:grid;place-items:center;overflow:hidden;transition:box-shadow .3s,filter .3s}
 .screen::after{content:"";position:absolute;inset:0;background:linear-gradient(125deg,#ffffff14 0%,transparent 35%);pointer-events:none}
 .screen:hover{box-shadow:0 0 0 2px #4f9fce88,0 0 60px #76f4fb33;filter:brightness(1.15)}
-.prompt{font:clamp(80px,3.6vw,250px)/1 var(--ballet);color:#7dd4ff;text-shadow:0 0 10px #65bcec88;letter-spacing:.02em}
+.prompt{font:clamp(28px,6vw,80px)/1 var(--ballet);color:#7dd4ff;text-shadow:0 0 10px #65bcec88;letter-spacing:.02em}
 .prompt b{font-weight:400;animation:blink 1s steps(1) infinite}
-.hint{display:block;margin-top:.5em;font:clamp(30px,1.4vw,17px)/1.2 var(--ballet);color:#7dd4ff;text-align:center}
+.hint{display:block;margin-top:.5em;font:clamp(14px,2vw,30px)/1.2 var(--ballet);color:#7dd4ff;text-align:center}
 @keyframes blink{50%{opacity:0}}
 
 /* pop-up monitor */
@@ -65,7 +65,13 @@ button{font:inherit;cursor:pointer}
 .tabs button{background:none;border:0;border-bottom:3px solid transparent;color:var(--muted);padding:10px 14px;font-weight:500;min-height:44px;white-space:nowrap}
 .tabs button[aria-selected=true]{color:var(--text);border-color:var(--accent)}
 .view{flex:1;overflow:auto;padding:clamp(8px,1.5vw,16px) clamp(16px,4vw,48px) 40px}
-
+/* phones (and phones turned sideways): the monitor fills the screen instead of keeping its wide shape */
+@media (max-width:600px),(max-height:500px){
+  .pop{padding:8px}
+  .mon{width:100%}
+  .glass{aspect-ratio:auto;height:calc(100dvh - 60px);max-height:none}
+  .url{min-width:0}
+}
 /* tab content */
 .view h2{font:400 clamp(32px,4.4vw,48px)/1.05 var(--serif);margin:0 0 6px}
 .view h3{font-size:13px;color:var(--accent);margin:28px 0 10px;font-weight:700}

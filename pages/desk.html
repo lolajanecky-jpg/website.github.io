@@ -62,7 +62,10 @@
 /* ---------- dragging ---------- */
 /* positions are measured from the desk area (below the header), not the whole window */
 const deskBox = () => document.getElementById('desk').getBoundingClientRect();
-let z = 10;
+let z = 10;/* scale every object to the photo's width */
+const desk = document.getElementById('desk');
+const fit = () => desk.style.setProperty('--s', Math.min(1, desk.clientWidth / 1400));
+addEventListener('resize', fit); fit();
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 function makeDraggable(el){
   el.addEventListener('pointerdown', e => {
@@ -201,9 +204,10 @@ $('draw').onclick = () => {
     c.classList.toggle('up');
     if (c.classList.contains('up')) updateCount(d.name);
   });
-  let x = dr.right + 20 + (n % 5) * 40;
-  if (x > D.width - 130) x = Math.max(10, dr.left - 130 - (n % 5) * 40);
-  const y = Math.min(dr.top + (n % 3) * 16, D.height - 200);
+const s = parseFloat(getComputedStyle(c).getPropertyValue('--s')) || 1, cw = c.offsetWidth * s, ch = c.offsetHeight * s;
+  let x = dr.right + 20 * s + (n % 5) * 40 * s;
+  if (x > D.width - cw) x = Math.max(0, dr.left - cw - (n % 5) * 40 * s);
+  const y = Math.max(0, Math.min(dr.top + (n % 3) * 16 * s, D.height - ch));
   requestAnimationFrame(() => {
     c.classList.add('landing');
     c.style.left = x + 'px'; c.style.top = y + 'px';
